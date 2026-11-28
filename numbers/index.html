@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#8ad7ff" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="الأرقام والجمع" />
+  <title>لعبة الأرقام والجمع</title>
+  <link rel="icon" type="image/png" href="../icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css?v=1" />
+</head>
+<body>
+  <!-- خلفية كرتونية -->
+  <div class="ambient" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
+    <div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div>
+    <div class="hills"></div>
+    <div class="rainbow"></div>
+  </div>
+
+  <header class="appbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48">
+          <rect x="3" y="8" width="13" height="13" rx="4" fill="#fff" opacity=".95"/>
+          <rect x="18" y="8" width="13" height="13" rx="4" fill="#fff" opacity=".85"/>
+          <rect x="33" y="8" width="12" height="13" rx="4" fill="#fff" opacity=".78"/>
+          <text x="9.5" y="18.5" text-anchor="middle" font-size="11" font-family="Arial" fill="#5b6ef5">١</text>
+          <text x="24.5" y="18.5" text-anchor="middle" font-size="11" font-family="Arial" fill="#2fc6c6">٢</text>
+          <text x="39" y="18.5" text-anchor="middle" font-size="11" font-family="Arial" fill="#ff7aa8">٣</text>
+          <text x="24" y="37" text-anchor="middle" font-size="19" font-family="Arial" fill="#fff">+</text>
+        </svg>
+      </span>
+      <div class="brand-text"><strong>لعبة الأرقام</strong><small>الأرقام والجمع</small></div>
+    </div>
+    <div class="tools">
+      <div class="score" title="النجوم"><span class="star-shape"></span><b id="score">0</b></div>
+      <a id="backLetters" class="icon-btn" href="../" aria-label="العودة للحروف" title="لعبة الحروف">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- الصفحة الأولى: اختيار نوع اللعبة -->
+    <section id="home" class="screen active" aria-label="اختيار نوع اللعبة">
+      <div class="panel hero">
+        <div class="hero-copy">
+          <span class="eyebrow">تعلّم باللعب</span>
+          <h1>خلينا نلعب!</h1>
+          <p>اختار إنك تتعلّم الأرقام من ١ لـ ٢٠، أو تتدرّب على الجمع. كل لعبة فيها مراحل صغيرة وممتعة!</p>
+          <div class="feature-row"><span>صور وأشكال</span><span>بدون صوت</span><span>مناسب للأطفال</span></div>
+        </div>
+        <div class="mascot" aria-hidden="true">
+          <div class="mascot-face"><span class="eye left"></span><span class="eye right"></span><span class="mouth"></span></div>
+          <div class="mascot-card"><span>١</span><span>٢</span><span>٣</span></div>
+        </div>
+      </div>
+
+      <div class="mode-grid">
+        <button class="mode-card mode-numbers" type="button" data-mode="numbers">
+          <span class="mode-icon">١٢٣</span>
+          <span class="mode-copy">
+            <strong>الأرقام</strong>
+            <small>من ١ إلى ٢٠ — عدّ، تعرّف، قارن، وكوّن كل رقم!</small>
+            <em>٨ مراحل لكل رقم</em>
+          </span>
+          <span class="mode-go">ابدأ ←</span>
+        </button>
+        <button class="mode-card mode-add" type="button" data-mode="add">
+          <span class="mode-icon">٢ + ٣</span>
+          <span class="mode-copy">
+            <strong>الجمع</strong>
+            <small>رقم أحادي + رقم أحادي — اجمع بالصور وعلى خط الأعداد!</small>
+            <em>٨ مراحل متدرّجة</em>
+          </span>
+          <span class="mode-go">ابدأ ←</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- اختيار الرقم -->
+    <section id="numbers" class="screen" aria-label="اختيار الرقم">
+      <div class="panel section-head">
+        <button class="small-btn" type="button" id="numbersBack">← الصفحة الأولى</button>
+        <div><h2>اختار رقم</h2><p>كل رقم فيه ٨ مراحل و٢٤ تمرين!</p></div>
+        <span class="section-badge">١ – ٢٠</span>
+      </div>
+      <div id="numberGrid" class="number-grid"></div>
+    </section>
+
+    <!-- الأسئلة -->
+    <section id="quiz" class="screen" aria-label="الأسئلة">
+      <div class="panel quiz-head">
+        <button class="small-btn" type="button" id="quizBack">← رجوع</button>
+        <div class="quiz-title">
+          <span id="quizEyebrow" class="eyebrow"></span>
+          <h2 id="stageTitle"></h2>
+          <p id="stageHint"></p>
+        </div>
+        <div id="progressDots" class="progress-dots" aria-label="تقدّم المراحل"></div>
+      </div>
+      <div id="stageArea" class="stage-area"></div>
+      <div class="quiz-nav">
+        <button id="prevStage" class="small-btn" type="button">← السابق</button>
+        <span id="roundLabel" class="round-label"></span>
+        <button id="nextStage" class="small-btn" type="button">التالي →</button>
+      </div>
+    </section>
+
+    <!-- النتيجة -->
+    <section id="finish" class="screen" aria-label="النتيجة">
+      <div class="panel finish-panel">
+        <div class="win-badge"><span id="finishIcon">🎉</span></div>
+        <span class="eyebrow">خلصت المغامرة</span>
+        <h1 id="finishTitle">بطل!</h1>
+        <p id="finishText"></p>
+        <div class="finish-actions">
+          <button id="retryBtn" class="small-btn" type="button">العب تاني</button>
+          <button id="homeBtn" class="primary-btn" type="button">الصفحة الأولى</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
