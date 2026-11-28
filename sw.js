@@ -1,9 +1,10 @@
 /* Service Worker للعبة الحروف — بيخلّيها قابلة للتثبيت زي تطبيق */
-const CACHE = 'haruf-game-v2';
+const CACHE = 'haruf-game-v3';
 const CORE = [
   './', './index.html', './styles.css', './data.js', './photos.js', './app.js',
   './manifest.json', './icons/icon-192.png', './icons/icon-512.png',
-  './numbers/', './numbers/index.html', './numbers/styles.css', './numbers/app.js'
+  './numbers/', './numbers/index.html', './numbers/styles.css', './numbers/app.js',
+  './quiz/', './quiz/index.html', './quiz/styles.css', './quiz/data.js', './quiz/app.js'
 ];
 
 self.addEventListener('install', event => {

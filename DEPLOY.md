@@ -37,4 +37,5 @@ git push -u origin main
 - لو الصور ما ظهرتش، تأكد إن مجلد `images/` اترفع بالكامل (١٥٩ صورة حقيقية).
 - عشان خيار «تثبيت» يظهر في Chrome، لازم ترفع كمان `manifest.json` و`sw.js` ومجلد `icons/` (الأيقونتان 192 و512). المسارات نسبية فشتغلوا تحت `/alef-game/` تلقائيًا.
 - لعبة الأرقام والجمع في مجلد `numbers/`، لينكها `https://ysbekhet-tech.github.io/alef-game/numbers/`. ارفع المجلد كامل (`index.html` و`styles.css` و`app.js`).
+- بنك الأسئلة في مجلد `quiz/`، لينكه `https://ysbekhet-tech.github.io/alef-game/quiz/`. ارفع المجلد كامل (`index.html` و`styles.css` و`data.js` و`app.js`).
 - لتحديث اللعبة لاحقًا: ارفع الملفات المعدّلة تاني أو اعمل `git add . && git commit -m "update" && git push`.
