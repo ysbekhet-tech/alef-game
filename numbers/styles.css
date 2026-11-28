@@ -55,10 +55,13 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--amber);outline-offs
   background:#fff8e6;color:#b97912;font-weight:900}
 .star-shape{width:18px;height:18px;background:var(--amber);
   clip-path:polygon(50% 0,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%)}
-.icon-btn{width:44px;height:44px;border-radius:15px;display:grid;place-items:center;
+.icon-btn{width:44px;height:44px;border-radius:15px;border:0;cursor:pointer;display:grid;place-items:center;
   background:#eef2ff;color:var(--primary);transition:.2s;text-decoration:none}
 .icon-btn:hover{transform:translateY(-2px);background:#e2e8ff}
 .icon-btn svg{width:22px;height:22px;fill:currentColor}
+.mini-link{font-size:12px;font-weight:900;text-decoration:none;color:var(--primary);
+  background:#eef2ff;padding:9px 11px;border-radius:12px;white-space:nowrap}
+.mini-link:hover{background:#e2e8ff}
 
 /* ---------- عام ---------- */
 main{position:relative;z-index:1;width:min(1120px,94vw);margin:20px auto 70px}

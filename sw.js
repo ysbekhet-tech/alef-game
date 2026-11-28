@@ -1,5 +1,5 @@
 /* Service Worker للعبة الحروف — بيخلّيها قابلة للتثبيت زي تطبيق */
-const CACHE = 'haruf-game-v5';
+const CACHE = 'haruf-game-v6';
 const CORE = [
   './', './index.html', './styles.css', './data.js', './photos.js', './app.js',
   './manifest.json', './icons/icon-192.png', './icons/icon-512.png',

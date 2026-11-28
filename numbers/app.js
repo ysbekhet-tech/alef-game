@@ -606,6 +606,11 @@
     show(state.mode === 'numbers' ? 'numbers' : 'home');
   });
   $('#homeBtn').addEventListener('click', () => { state.gen++; show('home'); });
+  $('#homeIcon').addEventListener('click', () => {
+    state.gen++;
+    state.locked = false;
+    show('home');
+  });
   $('#retryBtn').addEventListener('click', () => {
     if (state.mode === 'numbers') startGroup(state.group); else startAdd();
   });
