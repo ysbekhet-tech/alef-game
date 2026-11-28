@@ -64,16 +64,13 @@
   }
 
   const state = {
-    stage: 0, stars: 0, sound: true, locked: false, gen: 0,
+    stage: 0, stars: 0, locked: false, gen: 0,
     round: 0, pool: [], selected: null, memory: null
   };
 
   /* ---------- أدوات العرض ---------- */
-  const speakerSvg = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 00-2.2-3.9v7.8a4.5 4.5 0 002.2-3.9zm-2.2-8.7v2.1a7 7 0 010 13.2v2.1a9 9 0 000-17.4z"/></svg>';
-
   function show(id) {
     $$('.screen').forEach(s => s.classList.toggle('active', s.id === id));
-    if ('speechSynthesis' in window) speechSynthesis.cancel();
   }
 
   function toast(msg) {
@@ -119,8 +116,6 @@
       setTimeout(() => btn.classList.remove('win-pop'), 700);
     }
     addStars(1);
-    sfx('win');
-    if (word) speak(word);
     toast(msg);
   }
 
@@ -128,63 +123,11 @@
     btn?.classList.remove('is-wrong');
     void btn?.offsetWidth;
     btn?.classList.add('is-wrong');
-    sfx('no');
     setTimeout(() => btn?.classList.remove('is-wrong'), 450);
     toast('جرّب مرة تانية 😊');
   }
 
-  /* ---------- الصوت ---------- */
-  let audioCtx = null;
-  function getAudio() {
-    if (!audioCtx) {
-      const AC = window.AudioContext || window.webkitAudioContext;
-      if (!AC) return null;
-      audioCtx = new AC();
-    }
-    if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
-    return audioCtx;
-  }
-
-  function tone(freq, dur = .12, type = 'sine', delay = 0, vol = .12) {
-    if (!state.sound) return;
-    try {
-      const ctx = getAudio();
-      if (!ctx) return;
-      const osc = ctx.createOscillator(), gain = ctx.createGain();
-      osc.type = type; osc.frequency.value = freq;
-      const t = ctx.currentTime + delay;
-      gain.gain.setValueAtTime(.0001, t);
-      gain.gain.linearRampToValueAtTime(vol, t + .015);
-      gain.gain.exponentialRampToValueAtTime(.0001, t + dur);
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(t); osc.stop(t + dur + .03);
-    } catch (_) {}
-  }
-
-  function sfx(name) {
-    if (name === 'win')     { tone(523, .11, 'sine', 0); tone(659, .11, 'sine', .08); tone(784, .18, 'sine', .16); }
-    if (name === 'no')      { tone(190, .18, 'triangle', 0, .09); }
-    if (name === 'click')   { tone(680, .07, 'sine', 0, .07); }
-    if (name === 'fanfare') { [523, 659, 784, 1046, 784, 1046].forEach((f, i) => tone(f, .22, 'triangle', i * .12, .1)); }
-  }
-
-  /* نطق الكلمات: نختار صوتًا عربيًا لو موجود */
-  let voices = [];
-  function loadVoices() { try { voices = speechSynthesis.getVoices(); } catch (_) {} }
-  if ('speechSynthesis' in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
-
-  function speak(text) {
-    if (!state.sound || !('speechSynthesis' in window)) return;
-    try {
-      speechSynthesis.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      const v = voices.find(x => /^ar-EG/i.test(x.lang)) || voices.find(x => /^ar/i.test(x.lang));
-      if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'ar-EG'; }
-      u.rate = .78; u.pitch = 1.1;
-      speechSynthesis.speak(u);
-    } catch (_) {}
-  }
-
+  /* اللعبة بصرية بالكامل: مفيش أي أصوات أو نطق */
   /* ---------- إدارة المراحل ---------- */
   const STAGES = [
     { title: 'أول الكلمة أ',   hint: 'دوّر على الصورة اللي أول حرف من اسمها ألف', run: stageFirst },
@@ -222,7 +165,6 @@
     addStars(2);
     confetti(40);
     toast(state.stage === STAGES.length - 1 ? 'آخر مرحلة! أحسنت 🎉' : 'مرحلة كاملة! نكمل 🚀');
-    sfx('win');
     sleep(1100).then(() => {
       if (state.stage === STAGES.length - 1) finishGame();
       else goStage(state.stage + 1);
@@ -317,12 +259,10 @@
     $('#stageArea').innerHTML =
       `<div class="q-card"><img class="mini-photo" src="${PHOTOS[w.id] || ''}" alt="${w.word}">
          <h3>اختار التشكيل اللي يكمل كلمة <b>${w.word}</b></h3>
-         <button class="small-btn" id="hearWord" type="button">${speakerSvg} اسمع الكلمة</button></div>
+         </div>
        <div class="slot-word"><span class="lead-letter">أ</span><span class="slot" id="answerSlot"></span><span class="rest">${w.word.slice(1)}</span></div>
        <div class="haraka-choices" style="margin-top:18px">${H_KEYS.map(k =>
          `<button class="haraka-choice" type="button" data-h="${k}"><b>${HARAKA[k].glyph}</b><small>${HARAKA[k].name}</small></button>`).join('')}</div>`;
-    $('#hearWord').addEventListener('click', () => speak(marked(w)));
-    sleep(250).then(() => speak(marked(w)));
     $$('.haraka-choice', $('#stageArea')).forEach(btn => btn.addEventListener('click', () => {
       if (state.locked) return;
       if (btn.dataset.h === h) {
@@ -389,7 +329,6 @@
       else {
         card.classList.add('selected');
         state.selected = { el: card, index };
-        sfx('click'); speak(item.word);
       }
     });
 
@@ -442,7 +381,7 @@
     if (zoneName !== should) {
       card.classList.add('shake');
       zone.classList.remove('hit-no'); void zone.offsetWidth; zone.classList.add('hit-no');
-      sfx('no'); toast('لا، جرّب مكان تاني');
+      toast('لا، جرّب مكان تاني');
       setTimeout(() => { card.classList.remove('shake'); zone.classList.remove('hit-no'); }, 450);
       return;
     }
@@ -508,13 +447,12 @@
       const m = state.memory;
       if (m.busy || btn.classList.contains('flipped') || btn.classList.contains('matched')) return;
       btn.classList.add('flipped');
-      sfx('click');
       if (!m.first) { m.first = btn; return; }
       m.second = btn; m.busy = true;
       const match = m.first.dataset.id === m.second.dataset.id;
       if (match) {
         const w = m.cards[Number(m.second.dataset.i)].w;
-        addStars(1); sfx('win'); speak(w.word);
+        addStars(1);
         toast(`مطابقة! ${w.word}`);
         sleep(550).then(() => {
           m.first.classList.add('matched'); m.second.classList.add('matched');
@@ -523,7 +461,6 @@
           if (m.matched.size === 3) completeStage();
         });
       } else {
-        sfx('no');
         sleep(850).then(() => {
           m.first.classList.remove('flipped'); m.second.classList.remove('flipped');
           m.first = m.second = null; m.busy = false;
@@ -582,11 +519,11 @@
         if (caught.has(w.id)) { toast('اصطدتها قبل كده 😉'); return; }
         caught.add(w.id);
         btn.classList.add('caught');
-        addStars(1); sfx('win');
+        addStars(1);
         $('#caughtCount').textContent = `${caught.size} من ٣`;
         toast(`${w.word} — ألف صح!`);
       } else {
-        btn.classList.add('is-wrong'); sfx('no');
+        btn.classList.add('is-wrong');
         toast(`${w.word} مش بـ أ`);
         setTimeout(() => btn.classList.remove('is-wrong'), 450);
       }
@@ -613,35 +550,21 @@
     $('#finishText').textContent = `جمعت ${state.stars} نجوم — أفضل نتيجة: ${best} ⭐`;
     $('#finalStars').textContent = '★'.repeat(Math.min(14, Math.max(1, Math.round(state.stars / 4))));
     show('finish');
-    sfx('fanfare'); confetti(100);
-    speak('أحسنت! خلصت مغامرة حرف الألف');
+    confetti(100);
   }
 
   /* ===== أحداث عامة ===== */
-  $('#startBtn').addEventListener('click', () => { sfx('click'); addStars(-state.stars); goStage(0); });
-  $('#replayBtn').addEventListener('click', () => { sfx('click'); addStars(-state.stars); goStage(0); });
-  $('#homeBtn').addEventListener('click', () => { sfx('click'); show('intro'); });
+  $('#startBtn').addEventListener('click', () => { addStars(-state.stars); goStage(0); });
+  $('#replayBtn').addEventListener('click', () => { addStars(-state.stars); goStage(0); });
+  $('#homeBtn').addEventListener('click', () => show('intro'));
 
-  $('#soundBtn').addEventListener('click', () => {
-    state.sound = !state.sound;
-    const btn = $('#soundBtn');
-    btn.classList.toggle('off', !state.sound);
-    btn.setAttribute('aria-label', state.sound ? 'إيقاف الصوت' : 'تشغيل الصوت');
-    if (!state.sound && 'speechSynthesis' in window) speechSynthesis.cancel();
-    if (state.sound) sfx('click');
-  });
-
-  $('#nameBtn').addEventListener('click', () => {
-    sfx('click'); speak('حرف الألف'); toast('حرف الألف');
-  });
+  $('#nameBtn').addEventListener('click', () => toast('حرف الألف'));
 
   $('#prevStage').addEventListener('click', () => {
-    sfx('click');
     if (state.stage > 0) goStage(state.stage - 1);
     else show('intro');
   });
   $('#skipStage').addEventListener('click', () => {
-    sfx('click');
     if (state.stage < STAGES.length - 1) goStage(state.stage + 1);
     else finishGame();
   });
