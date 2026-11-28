@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#eef3ff" />
+  <title>ألف — مغامرة حرف الألف</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- خلفية عصرية: تدرجات + كرات ضوئية -->
+  <div class="ambient" aria-hidden="true">
+    <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+    <span class="grid"></span>
+  </div>
+
+  <header class="appbar">
+    <div class="brand">
+      <span class="brand-mark">أ</span>
+      <div class="brand-text"><strong>أَلِف</strong><small>مغامرة الحروف</small></div>
+    </div>
+    <div class="tools">
+      <div class="score" title="النجوم">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6l2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4 6.2 20.5l1.1-6.5L2.6 9.4l6.5-.9L12 2.6z"/></svg>
+        <b id="score">0</b>
+      </div>
+      <button id="soundBtn" class="icon-btn" type="button" aria-label="تشغيل أو إيقاف الصوت" title="الصوت">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 00-2.2-3.9v7.8a4.5 4.5 0 002.2-3.9zm-2.2-8.7v2.1a7 7 0 010 13.2v2.1a9 9 0 000-17.4z"/></svg>
+      </button>
+      <button id="homeBtn" class="icon-btn" type="button" aria-label="العودة للبداية" title="البداية">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- البداية -->
+    <section id="intro" class="screen active" aria-label="شاشة البداية">
+      <div class="panel hero">
+        <div class="hero-visual">
+          <div class="hero-letter">أ</div>
+          <div class="haraka-row">
+            <button class="haraka" data-haraka="a" type="button"><span>أَ</span><small>فتحة</small></button>
+            <button class="haraka" data-haraka="i" type="button"><span>أِ</span><small>كسرة</small></button>
+            <button class="haraka" data-haraka="u" type="button"><span>أُ</span><small>ضمة</small></button>
+          </div>
+          <button id="nameBtn" class="ghost-btn" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 00-2.2-3.9v7.8a4.5 4.5 0 002.2-3.9z"/></svg>
+            اسمع اسم الحرف
+          </button>
+        </div>
+        <div class="hero-copy">
+          <span class="eyebrow">تعلّم باللعب</span>
+          <h1>مغامرة حرف الألف</h1>
+          <p>٩ مراحل صغيرة وممتعة: نتعرّف على <b>أ</b>، ونفرّق بين <b>أَ</b> و<b>أِ</b> و<b>أُ</b>، ونلعب بصور حقيقية.</p>
+          <div class="feature-row">
+            <span>صور حقيقية</span><span>صوت وتشكيل</span><span>يناسب ٦ سنوات</span>
+          </div>
+          <button id="startBtn" class="primary-btn" type="button">يلا نبدأ <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- اللعب -->
+    <section id="play" class="screen" aria-label="شاشة اللعب">
+      <div class="stage-head">
+        <span id="stageEyebrow" class="eyebrow"></span>
+        <h2 id="stageTitle"></h2>
+        <p id="stageHint"></p>
+        <div id="progressTrack" class="progress-track" aria-label="تقدّم المراحل"></div>
+        <div class="stage-nav">
+          <button id="prevStage" class="small-btn" type="button">← السابق</button>
+          <button id="skipStage" class="small-btn" type="button">التالي →</button>
+        </div>
+      </div>
+      <div id="stageArea" class="stage-area"></div>
+    </section>
+
+    <!-- النهاية -->
+    <section id="finish" class="screen" aria-label="شاشة النهاية">
+      <div class="panel finish-panel">
+        <div class="win-badge"><span>أ</span></div>
+        <span class="eyebrow">خلصت المغامرة</span>
+        <h1>بطل حرف الألف!</h1>
+        <p id="finishText"></p>
+        <div id="finalStars" class="final-stars"></div>
+        <button id="replayBtn" class="primary-btn" type="button">العب مرة تانية</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="confetti" class="confetti" aria-hidden="true"></div>
+
+  <script src="photos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
