@@ -36,6 +36,6 @@ git push -u origin main
 - `server.js` و`fetch-photos.js` أدوات تطوير فقط، مش محتاجين على GitHub Pages.
 - لو الصور ما ظهرتش، تأكد إن مجلد `images/` اترفع بالكامل (١٥٩ صورة حقيقية).
 - عشان خيار «تثبيت» يظهر في Chrome، لازم ترفع كمان `manifest.json` و`sw.js` ومجلد `icons/` (الأيقونتان 192 و512). المسارات نسبية فشتغلوا تحت `/alef-game/` تلقائيًا.
-- لعبة الأرقام والجمع في مجلد `numbers/`، لينكها `https://ysbekhet-tech.github.io/alef-game/numbers/`. ارفع المجلد كامل (`index.html` و`styles.css` و`app.js`).
-- بنك الأسئلة في مجلد `quiz/`، لينكه `https://ysbekhet-tech.github.io/alef-game/quiz/`. ارفع المجلد كامل (`index.html` و`styles.css` و`data.js` و`app.js`).
+- لعبة الأرقام والجمع بقت مستودع مستقل: `ysbekhet-tech/alef-numbers` على `https://ysbekhet-tech.github.io/alef-numbers/`. النسخة القديمة في مجلد `numbers/` لسه شغالة على `https://ysbekhet-tech.github.io/alef-game/numbers/`.
+- بنك الأسئلة بقى مستودع مستقل: `ysbekhet-tech/alef-quiz` على `https://ysbekhet-tech.github.io/alef-quiz/`. النسخة القديمة في مجلد `quiz/` لسه شغالة على `https://ysbekhet-tech.github.io/alef-game/quiz/`.
 - لتحديث اللعبة لاحقًا: ارفع الملفات المعدّلة تاني أو اعمل `git add . && git commit -m "update" && git push`.
