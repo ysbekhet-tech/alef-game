@@ -36,5 +36,6 @@ window.PHOTOS = {
   "bab": "images/bab.png",
   "qamar": "images/qamar.jpg",
   "kalb": "images/kalb.jpg",
-  "qird": "images/qird.jpg"
+  "qird": "images/qird.jpg",
+  "qara": "images/qara.jpg"
 };

@@ -16,7 +16,8 @@ const ARTICLES = {
   laban: 'Milk', hisan: 'Horse', najm: 'Star', qird: 'Macaque',
   shabak: 'Window', kursi: 'Chair',
   tuffaha: 'Apple', qitta: 'Cat', bab: 'Door', shams: 'Sun',
-  qamar: 'Moon', kalb: 'Dog', taira: 'Airplane', warda: 'Flower'
+  qamar: 'Moon', kalb: 'Dog', taira: 'Airplane', warda: 'Flower',
+  qara: 'Reading'
 };
 
 const UA = 'AlefKidsGame/1.0 (educational offline game; contact: local-user)';

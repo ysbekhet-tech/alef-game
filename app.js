@@ -46,7 +46,7 @@
   const ALEF_START = ALEF.filter(w => w.pos === 'start'); // اللي بيبدأوا بـ أ فعلًا (رأس مستنية)
 
   /* كل صور الألف اللي الطفل ممكن يقابلها في المرحلة ٦ */
-  const ALIF_FORMS = ['أ', 'إ', 'آ', 'ا', 'ى'];
+  const ALIF_FORMS = ['أ', 'إ', 'آ', 'ا']; // الألف المقصورة (ى) مش ألف
   const INSIDE_POOL = {
     start:  ALEF_START.slice(),
     middle: [
@@ -57,18 +57,11 @@
       { id: 'shabak',  word: 'شباك'   },
       { id: 'zurafa',  word: 'زرافة'  },
       { id: 'tuffaha', word: 'تفاحة'  },
-      { id: 'jamal',   word: 'جمل'    },
       { id: 'taira',   word: 'طائرة'  }
     ],
     end: [
-      { id: 'ana',    word: 'أنا'    },
-      { id: 'akh',    word: 'أخى'    },
-      { id: 'ab',     word: 'أبى'    },
-      { id: 'okht',   word: 'أختى'   },
-      { id: 'osra',   word: 'أسرتى'  },
-      { id: 'um',     word: 'أمى'    },
-      { id: 'al3ab',  word: 'ألعابى' },
-      { id: 'kursi',  word: 'كرسى'   }
+      { id: 'ana',  word: 'أنا' },
+      { id: 'qara', word: 'قرأ'  }
     ]
   };
   const insidePool = () => shuffle([
@@ -165,7 +158,7 @@
     { title: 'اختار الحرف',   hint: 'شوف أول حرف في الكلمة واختار زيّه', run: stageHear },
     { title: 'حطّ التشكيل',   hint: 'اختار الفتحة أو الضمة عشان تكمل الكلمة', run: stageSlot },
     { title: 'شجرة ولا سلة؟', hint: 'الصور اللي بـ أ تروح الشجرة، والباقي للسلة', run: stageSort },
-    { title: 'وين الألف؟',    hint: 'دوّر على الألف (أ / ا / ى) في أول أو وسط أو آخر الكلمة', run: stageInside },
+    { title: 'وين الألف؟',    hint: 'دوّر على الألف (أ / ا) في أول أو وسط أو آخر الكلمة', run: stageInside },
     { title: 'لعبة الذاكرة',  hint: 'قلب كرتين: صورة وكلمة متطابقة', run: stageMemory },
     { title: 'عُدّ الألف',    hint: 'كم كلمة تبدأ بـ أ في الصور؟', run: stageCount },
     { title: 'صيد الألف 🎣', hint: 'اضغط على كل الصور اللي تبدأ بـ أ وبعدين خلاص', run: stageCatch }
