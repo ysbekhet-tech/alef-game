@@ -654,6 +654,37 @@
     else finishGame();
   });
 
+  /* ===== التثبيت على التليفون زي تطبيق ===== */
+  let deferredInstallPrompt = null;
+  const installBtn = $('#installBtn');
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  window.addEventListener('beforeinstallprompt', event => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    if (installBtn) installBtn.hidden = false;
+  });
+
+  installBtn?.addEventListener('click', async () => {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    const choice = await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+    installBtn.hidden = true;
+    if (choice.outcome !== 'accepted') toast('تقدر تثبّتها بعدين من قائمة Chrome');
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    if (installBtn) installBtn.hidden = true;
+    toast('تم التثبيت! لاقي أيقونة لعبة الحروف على الشاشة الرئيسية 🎉');
+  });
+
   renderPicker();
   $('#score').textContent = '0';
 })();

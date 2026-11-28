@@ -1,0 +1,19 @@
+{
+  "name": "لعبة الحروف",
+  "short_name": "الحروف",
+  "description": "مغامرة حروف الهجاء للأطفال — ٢٨ حرفًا و٩ مراحل لكل حرف، بصور حقيقية وبدون صوت.",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#bfeaff",
+  "theme_color": "#8ad7ff",
+  "categories": ["education", "games"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
