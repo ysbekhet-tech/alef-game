@@ -1,6 +1,6 @@
 # رفع اللعبة على GitHub Pages
 
-اللعبة جاهزة للرفع كما هي — كل المسارات نسبية (`styles.css`, `app.js`, `photos.js`, `images/`)، فستشتغل على `https://<username>.github.io/<repo>/` مباشرة.
+اللعبة جاهزة للرفع كما هي — كل المسارات نسبية (`styles.css`, `data.js`, `photos.js`, `app.js`, `images/`)، فستشتغل على `https://<username>.github.io/<repo>/` مباشرة. المستودع الحالي `ysbekhet-tech/alef-game` واللينك `https://ysbekhet-tech.github.io/alef-game/` بيفضلوا زي ما هما، واتغير بس عنوان اللعبة إلى «لعبة الحروف».
 
 ## الطريقة الأسهل (من الموقع، بدون أوامر)
 
@@ -34,5 +34,5 @@ git push -u origin main
 ## ملاحظات
 
 - `server.js` و`fetch-photos.js` أدوات تطوير فقط، مش محتاجين على GitHub Pages.
-- لو الصور ما ظهرتش، تأكد إن مجلد `images/` اترفع بالكامل (٣٧ صورة).
+- لو الصور ما ظهرتش، تأكد إن مجلد `images/` اترفع بالكامل (١٥٩ صورة حقيقية).
 - لتحديث اللعبة لاحقًا: ارفع الملفات المعدّلة تاني أو اعمل `git add . && git commit -m "update" && git push`.
