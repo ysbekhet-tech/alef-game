@@ -45,6 +45,36 @@
 
   const ALEF_START = ALEF.filter(w => w.pos === 'start'); // اللي بيبدأوا بـ أ فعلًا (رأس مستنية)
 
+  /* كل صور الألف اللي الطفل ممكن يقابلها في المرحلة ٦ */
+  const ALIF_FORMS = ['أ', 'إ', 'آ', 'ا', 'ى'];
+  const INSIDE_POOL = {
+    start:  ALEF_START.slice(),
+    middle: [
+      { id: 'ras',     word: 'رأس'    },
+      { id: 'lisan',   word: 'لسان'   },
+      { id: 'bab',     word: 'باب'    },
+      { id: 'hisan',   word: 'حصان'   },
+      { id: 'shabak',  word: 'شباك'   },
+      { id: 'zurafa',  word: 'زرافة'  },
+      { id: 'tuffaha', word: 'تفاحة'  },
+      { id: 'jamal',   word: 'جمل'    },
+      { id: 'taira',   word: 'طائرة'  }
+    ],
+    end: [
+      { id: 'ana',    word: 'أنا'    },
+      { id: 'akh',    word: 'أخى'    },
+      { id: 'ab',     word: 'أبى'    },
+      { id: 'okht',   word: 'أختى'   },
+      { id: 'osra',   word: 'أسرتى'  },
+      { id: 'um',     word: 'أمى'    },
+      { id: 'al3ab',  word: 'ألعابى' },
+      { id: 'kursi',  word: 'كرسى'   }
+    ]
+  };
+  const insidePool = () => shuffle([
+    ...pickN(INSIDE_POOL.start, 1), ...pickN(INSIDE_POOL.middle, 2), ...pickN(INSIDE_POOL.end, 1)
+  ]);
+
   const HARAKA = {
     a: { mark: 'َ', glyph: 'أَ', name: 'فتحة' },
     i: { mark: 'ِ', glyph: 'أِ', name: 'كسرة' },
@@ -135,7 +165,7 @@
     { title: 'اختار الحرف',   hint: 'شوف أول حرف في الكلمة واختار زيّه', run: stageHear },
     { title: 'حطّ التشكيل',   hint: 'اختار الفتحة أو الضمة عشان تكمل الكلمة', run: stageSlot },
     { title: 'شجرة ولا سلة؟', hint: 'الصور اللي بـ أ تروح الشجرة، والباقي للسلة', run: stageSort },
-    { title: 'وين الألف؟',    hint: 'دوّر على حرف أ داخل الكلمة', run: stageInside },
+    { title: 'وين الألف؟',    hint: 'دوّر على الألف (أ / ا / ى) في أول أو وسط أو آخر الكلمة', run: stageInside },
     { title: 'لعبة الذاكرة',  hint: 'قلب كرتين: صورة وكلمة متطابقة', run: stageMemory },
     { title: 'عُدّ الألف',    hint: 'كم كلمة تبدأ بـ أ في الصور؟', run: stageCount },
     { title: 'صيد الألف 🎣', hint: 'اضغط على كل الصور اللي تبدأ بـ أ وبعدين خلاص', run: stageCatch }
@@ -402,23 +432,22 @@
   /* ===== ٦ — وين الألف؟ ===== */
   function stageInside() {
     state.round = 0;
-    state.pool = shuffle(ALEF);
+    state.pool = insidePool();
     nextInside();
   }
   function nextInside() {
     if (state.round >= 4) return completeStage();
     state.round++;
-    if (!state.pool.length) state.pool = shuffle(ALEF);
+    if (!state.pool.length) state.pool = insidePool();
     const w = state.pool.pop();
     const letters = Array.from(w.word);          // حروف فقط، من غير أي تشكيل
-    const at = letters.indexOf('أ');
-    $('#stageArea').innerHTML = qCard('أ', 'دوّر على حرف أ داخل الكلمة') +
+    $('#stageArea').innerHTML = qCard('أ', 'دوّر على الألف داخل الكلمة') +
       `<div class="word-tiles">${letters.map((l, i) =>
         `<button class="letter-tile" type="button" data-i="${i}">${l}</button>`).join('')}</div>
        <div class="q-card"><img class="mini-photo" src="${PHOTOS[w.id] || ''}" alt="${w.word}"><h3>${w.word}</h3></div>`;
     $$('.word-tiles .letter-tile', $('#stageArea')).forEach(btn => btn.addEventListener('click', () => {
       if (state.locked) return;
-      if (Number(btn.dataset.i) === at) {
+      if (ALIF_FORMS.includes(letters[Number(btn.dataset.i)])) {
         state.locked = true;
         correct(btn, `شاطر! الألف في ${w.word}`, w.word);
         sleep(900).then(() => { state.locked = false; nextInside(); });
