@@ -577,9 +577,7 @@
       try { localStorage.setItem(key, String(best)); } catch (_) {}
     }
     $('#finishText').textContent = `جمعت ${state.stars} نجوم — أفضل نتيجة: ${best} ⭐`;
-    $('#finalStars').textContent = '★'.repeat(Math.min(14, Math.max(1, Math.round(state.stars / 4))));
     show('finish');
-    confetti(100);
   }
 
   /* ===== أحداث عامة ===== */
