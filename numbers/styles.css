@@ -269,3 +269,13 @@ h1,h2,h3,p{margin:0}
   .quiz-nav .small-btn{padding:8px 12px;font-size:13px}
   .toast{bottom:16px;font-size:13px;padding:10px 16px;width:max-content;max-width:92vw}
 }
+
+/* ---------- بطاقات المجموعات (١–٥ / ٦–١٠ / … / التحدي الشامل) ---------- */
+#numberGrid.group-grid{grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px}
+.group-grid .number-tile{min-height:132px;border-radius:24px;gap:5px}
+.group-grid .number-tile b{font-size:32px;white-space:nowrap}
+.group-grid .number-tile small{font-size:12px;line-height:1.45;white-space:normal;text-align:center;padding:0 8px}
+.group-grid .number-tile .arabic{top:9px;left:11px}
+.done-mark{position:absolute;bottom:7px;left:10px;width:22px;height:22px;display:grid;place-items:center;
+  border-radius:50%;background:rgba(255,255,255,.92);color:#1aa87a;font-size:14px;font-style:normal;font-weight:900}
+.order-note{color:var(--muted);font-size:14px;margin:0}

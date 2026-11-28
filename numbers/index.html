@@ -8,7 +8,7 @@
   <meta name="apple-mobile-web-app-title" content="الأرقام والجمع" />
   <title>لعبة الأرقام والجمع</title>
   <link rel="icon" type="image/png" href="../icons/icon-192.png" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <!-- خلفية كرتونية -->
@@ -64,8 +64,8 @@
           <span class="mode-icon">١٢٣</span>
           <span class="mode-copy">
             <strong>الأرقام</strong>
-            <small>من ١ إلى ٢٠ — عدّ، تعرّف، قارن، وكوّن كل رقم!</small>
-            <em>٨ مراحل لكل رقم</em>
+            <small>من ١ إلى ٢٠ في ٥ مجموعات — عدّ، قارن، رتّب، وكوّن!</small>
+            <em>٥ مجموعات × ١٠ مراحل</em>
           </span>
           <span class="mode-go">ابدأ ←</span>
         </button>
@@ -85,10 +85,10 @@
     <section id="numbers" class="screen" aria-label="اختيار الرقم">
       <div class="panel section-head">
         <button class="small-btn" type="button" id="numbersBack">← الصفحة الأولى</button>
-        <div><h2>اختار رقم</h2><p>كل رقم فيه ٨ مراحل و٢٤ تمرين!</p></div>
-        <span class="section-badge">١ – ٢٠</span>
+        <div><h2>اختار مجموعة</h2><p>كل مجموعة فيها ١٠ مراحل و٣٠ تمرين — وأخيرًا تحدي من ١ إلى ٢٠!</p></div>
+        <span class="section-badge">٥ مجموعات</span>
       </div>
-      <div id="numberGrid" class="number-grid"></div>
+      <div id="numberGrid" class="number-grid group-grid"></div>
     </section>
 
     <!-- الأسئلة -->
@@ -127,6 +127,6 @@
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-  <script src="app.js?v=2"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>

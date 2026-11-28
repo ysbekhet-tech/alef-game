@@ -1,6 +1,6 @@
 /* ============================================================
    لعبة الأرقام والجمع — للأطفال
-   الأرقام ١–٢٠ + جمع رقم أحادي مع رقم أحادي
+   الأرقام ١–٢٠ في ٥ مجموعات + جمع رقم أحادي مع رقم أحادي
    كل التمرينات بصرية — مفيش أي صوت أو نطق
    ============================================================ */
 (() => {
@@ -15,12 +15,18 @@
     'ستة عشر', 'سبعة عشر', 'ثمانية عشر', 'تسعة عشر', 'عشرون'
   ];
   const EMOJIS = ['🍎', '⭐', '🎈', '🐟', '🍓', '🐣', '🌸', '🍋', '🐝', '🎁', '🥕', '🐳', '🍇', '🦋', '🌈', '🍪', '🐱', '🍉', '🚗', '🧁'];
+  const GROUPS = [
+    { id: 'g1', lo: 1,  hi: 5,  label: '١ – ٥',   sub: 'الأرقام الصغيرة', t: 0 },
+    { id: 'g2', lo: 6,  hi: 10, label: '٦ – ١٠',  sub: 'من ستة لعشرة', t: 1 },
+    { id: 'g3', lo: 11, hi: 15, label: '١١ – ١٥', sub: 'من أحد عشر لخمسة عشر', t: 2 },
+    { id: 'g4', lo: 16, hi: 20, label: '١٦ – ٢٠', sub: 'من ستة عشر لعشرين', t: 3 },
+    { id: 'g5', lo: 1,  hi: 20, label: '١ – ٢٠',  sub: 'التحدي الشامل', t: 4 }
+  ];
   const ROUNDS = 3;
-  const STAGE_COUNT = 8;
-  const DONE_KEY = 'haruf-numbers-done';
+  const DONE_KEY = 'haruf-numbers-groups-done';
 
   const state = {
-    mode: null, number: 1, stage: 0, round: 0, score: 0,
+    mode: null, group: null, target: 1, stage: 0, round: 0, score: 0,
     locked: false, gen: 0, typed: ''
   };
 
@@ -32,6 +38,8 @@
   const pickN = (arr, n) => shuffle(arr).slice(0, n);
   const sleep = ms => new Promise(r => setTimeout(r, ms));
   const clamp = (n, a, b) => Math.max(a, Math.min(b, n));
+  const arDigits = s => s.replace(/\d/g, d => ar(Number(d)));
+  const inGroup = (lo, hi) => Array.from({ length: hi - lo + 1 }, (_, i) => lo + i);
 
   let toastTimer = null;
   function toast(msg) {
@@ -56,9 +64,9 @@
     try { return new Set(JSON.parse(localStorage.getItem(DONE_KEY) || '[]')); }
     catch (_) { return new Set(); }
   }
-  function markDone(n) {
+  function markDone(id) {
     const done = getDone();
-    done.add(n);
+    done.add(id);
     try { localStorage.setItem(DONE_KEY, JSON.stringify([...done])); } catch (_) {}
   }
 
@@ -93,6 +101,11 @@
     const pool = [];
     for (let i = from; i <= to; i++) if (i !== target) pool.push(i);
     return shuffle([target, ...pickN(pool, 3)]);
+  }
+
+  function groupNumeralOptions(target) {
+    const g = state.group;
+    return numeralOptions(target, g.lo, g.hi);
   }
 
   function objectsHTML(n, emoji, small = false) {
@@ -153,29 +166,29 @@
     }));
   }
 
-  /* ===== مراحل الأرقام ===== */
+  /* ===== مراحل الأرقام (داخل المجموعة) ===== */
   function pickNumeralRound() {
-    const t = state.number;
+    const t = state.target;
     $('#stageArea').innerHTML = `
       <div class="q-card">
         <span class="eyebrow">شكل الرقم</span>
         <div class="big-symbol">${NAMES[t]}</div>
         <h3>دوّر على شكل الرقم <b>${NAMES[t]}</b></h3>
       </div>`;
-    choiceGrid(numeralOptions(t), (v, btn) => answer(btn, v === t, `صح! ${ar(t)} هو ${NAMES[t]}`));
+    choiceGrid(groupNumeralOptions(t), (v, btn) => answer(btn, v === t, `صح! ${ar(t)} هو ${NAMES[t]}`));
   }
 
   function countObjectsRound() {
-    const t = state.number;
+    const t = state.target;
     const emoji = pick(EMOJIS);
     $('#stageArea').innerHTML = `
       <div class="q-card"><h3>عُدّ الصور واختار العدد</h3></div>
       ${objectsHTML(t, emoji)}`;
-    choiceGrid(numeralOptions(t), (v, btn) => answer(btn, v === t, `أحسنت! عندك ${ar(t)} ${emoji}`));
+    choiceGrid(groupNumeralOptions(t), (v, btn) => answer(btn, v === t, `أحسنت! عندك ${ar(t)} ${emoji}`));
   }
 
   function typeNumberRound() {
-    const t = state.number;
+    const t = state.target;
     const emoji = pick(EMOJIS);
     renderTypeQuestion(t, `
       <div class="q-card">
@@ -185,9 +198,10 @@
   }
 
   function findNumberRound() {
-    const t = state.number;
+    const t = state.target;
+    const size = Math.min(9, state.group.hi - state.group.lo + 1);
     const nums = new Set([t]);
-    while (nums.size < 9) nums.add(rand(1, 20));
+    while (nums.size < size) nums.add(rand(state.group.lo, state.group.hi));
     $('#stageArea').innerHTML = `
       <div class="q-card">
         <div class="big-symbol teal">${ar(t)}</div>
@@ -198,12 +212,11 @@
   }
 
   function beforeAfterRound() {
-    const t = state.number;
+    const t = state.target;
     let after = Math.random() < .5;
     if (after && t === 20) after = false;
     if (!after && t === 1) after = true;
     const ans = after ? t + 1 : t - 1;
-    const opts = numeralOptions(ans);
     $('#stageArea').innerHTML = `
       <div class="q-card">
         <h3>إيه اللي ${after ? 'بعد' : 'قبل'} <b>${ar(t)}</b>؟</h3>
@@ -213,13 +226,14 @@
           <span class="${after ? 'mark' : ''}">؟</span>
         </div>
       </div>`;
-    choiceGrid(opts, (v, btn) => answer(btn, v === ans, `صح! ${ar(ans)} ${after ? 'بعد' : 'قبل'} ${ar(t)}`));
+    choiceGrid(numeralOptions(ans, 1, 20), (v, btn) => answer(btn, v === ans, `صح! ${ar(ans)} ${after ? 'بعد' : 'قبل'} ${ar(t)}`));
   }
 
   function compareRound() {
-    const t = state.number;
-    let other = rand(1, 20);
-    while (other === t) other = rand(1, 20);
+    const t = state.target;
+    const g = state.group;
+    let other = rand(g.lo, g.hi);
+    while (other === t) other = rand(g.lo, g.hi);
     const defs = [
       { value: 'big', html: `<span class="sym">&gt;</span><small>أكبر من</small>` },
       { value: 'small', html: `<span class="sym">&lt;</span><small>أصغر من</small>` },
@@ -235,8 +249,59 @@
       ? `صح! ${ar(t)} أكبر من ${ar(other)}` : `صح! ${ar(t)} أصغر من ${ar(other)}`), 'three');
   }
 
+  /* تمرين جديد: ترتيب الأرقام بالضغط بالتسلسل */
+  function orderRound() {
+    const g = state.group;
+    const size = Math.min(4, g.hi - g.lo + 1);
+    const nums = pickN(inGroup(g.lo, g.hi), size);
+    const asc = Math.random() < .5;
+    const wanted = [...nums].sort((a, b) => asc ? a - b : b - a);
+    const gen = state.gen;
+    let step = 0;
+    $('#stageArea').innerHTML = `
+      <div class="q-card">
+        <span class="eyebrow">ترتيب</span>
+        <h3>رتّب الأرقام ${asc ? 'من الأصغر للأكبر' : 'من الأكبر للأصغر'}</h3>
+        <p class="order-note">اضغط على الأزرار بالترتيب، واحد بعد واحد</p>
+      </div>
+      <div class="choices order-choices">${shuffle(nums).map(v =>
+        `<button class="choice" type="button" data-v="${v}">${ar(v)}</button>`).join('')}</div>`;
+    $$('.order-choices .choice').forEach(btn => btn.addEventListener('click', () => {
+      if (state.locked || gen !== state.gen) return;
+      const v = Number(btn.dataset.v);
+      if (v === wanted[step]) {
+        btn.classList.add('is-correct');
+        step++;
+        if (step === wanted.length) award(null, 'ممتاز! رتّبتهم صح 🎉');
+      } else {
+        btn.classList.add('is-wrong');
+        toast('ده مش الترتيب الصح، جرّب كمان 😊');
+        setTimeout(() => btn.classList.remove('is-wrong'), 450);
+      }
+    }));
+  }
+
+  /* تمرين جديد: العدّ بالقفزات */
+  function skipRound() {
+    const g = state.group;
+    const top = Math.min(g.hi, 20);
+    const steps = [5, 2, 1].filter(s => top - 3 * s >= g.lo);
+    const step = steps.length ? pick(steps) : 1;
+    const start = rand(g.lo, Math.max(g.lo, top - 3 * step));
+    const shown = [start, start + step, start + 2 * step];
+    const ans = start + 3 * step;
+    $('#stageArea').innerHTML = `
+      <div class="q-card">
+        <span class="eyebrow">عدّ بالقفزات</span>
+        <h3>العدد الجاي في السلسلة؟</h3>
+        <div class="prompt-line">${shown.map(v => `<span>${ar(v)}</span>`).join('<span class="ops">،</span>')}<span class="ops">،</span>؟</div>
+      </div>`;
+    choiceGrid(numeralOptions(ans, 1, 20), (v, btn) =>
+      answer(btn, v === ans, `أحسنت! قفزت ${ar(step)} خطوات وطلعت ${ar(ans)}`));
+  }
+
   function composeRound() {
-    const t = state.number;
+    const t = state.target;
     let a, b;
     if (t <= 9) { a = t === 1 ? 1 : rand(1, t - 1); b = t - a; }
     else { a = 10; b = t - 10; }
@@ -261,13 +326,12 @@
     wordChoices(defs, (v, btn) => answer(btn, v === rightKey, `ممتاز! ${ar(a)} + ${ar(b)} = ${ar(t)}`));
   }
 
-  const arDigits = s => s.replace(/\d/g, d => ar(Number(d)));
-
   function matchQuantityRound() {
-    const t = state.number;
+    const t = state.target;
+    const g = state.group;
     const counts = new Set([t]);
     while (counts.size < 3) {
-      const c = clamp(t + rand(-3, 3), 1, 20);
+      const c = clamp(t + rand(-3, 3), g.lo, g.hi);
       if (c !== t) counts.add(c);
     }
     const emoji = pick(EMOJIS);
@@ -291,6 +355,8 @@
     { title: 'وين الرقم؟', hint: 'دوّر على الرقم بين الأرقام', round: findNumberRound },
     { title: 'قبل ولا بعد؟', hint: 'اختار اللي قبل أو بعد الرقم', round: beforeAfterRound },
     { title: 'قارن', hint: 'أكبر ولا أصغر؟', round: compareRound },
+    { title: 'رتّب الأرقام', hint: 'اضغط بالترتيب من الأصغر أو الأكبر', round: orderRound },
+    { title: 'عدّ بالقفزات', hint: 'لاقي العدد الجاي في السلسلة', round: skipRound },
     { title: 'كوّن الرقم', hint: 'اختار التركيب الصح', round: composeRound },
     { title: 'طابق الكمية', hint: 'المجموعة اللي فيها نفس العدد', round: matchQuantityRound }
   ];
@@ -458,7 +524,7 @@
     state.gen++;
     const def = stages()[state.stage];
     $('#quizEyebrow').textContent = state.mode === 'numbers'
-      ? `الرقم ${ar(state.number)} — ${NAMES[state.number]}` : 'جمع الأعداد';
+      ? `المجموعة ${state.group.label} — ${state.group.sub}` : 'جمع الأعداد';
     $('#stageTitle').textContent = `المرحلة ${ar(state.stage + 1)}: ${def.title}`;
     $('#stageHint').textContent = def.hint;
     renderDots();
@@ -469,6 +535,7 @@
   function nextRound() {
     if (state.round >= ROUNDS) return completeStage();
     state.round++;
+    if (state.mode === 'numbers') state.target = rand(state.group.lo, state.group.hi);
     $('#roundLabel').textContent = `السؤال ${ar(state.round)} من ${ar(ROUNDS)}`;
     stages()[state.stage].round();
   }
@@ -479,15 +546,15 @@
     addScore(2);
     toast('خلصت المرحلة! أحسنت 🎉');
     sleep(900).then(() => {
-      if (state.stage < STAGE_COUNT - 1) {
+      if (state.stage < stages().length - 1) {
         state.stage++;
         startStage();
       } else finish();
     });
   }
 
-  function startNumber(n) {
-    state.mode = 'numbers'; state.number = n; state.stage = 0; state.score = 0;
+  function startGroup(g) {
+    state.mode = 'numbers'; state.group = g; state.stage = 0; state.score = 0;
     $('#score').textContent = '0';
     show('quiz');
     startStage();
@@ -503,26 +570,29 @@
   function finish() {
     state.locked = false;
     state.gen++;
-    if (state.mode === 'numbers') markDone(state.number);
+    const total = stages().length * ROUNDS;
+    if (state.mode === 'numbers') markDone(state.group.id);
     $('#finishIcon').textContent = '🏆';
     $('#finishTitle').textContent = state.mode === 'numbers'
-      ? `بطل الرقم ${ar(state.number)}!` : 'بطل الجمع!';
+      ? `بطل مجموعة ${state.group.label}!` : 'بطل الجمع!';
     $('#finishText').textContent = state.mode === 'numbers'
-      ? `خلصت ٨ مراحل و٢٤ تمرين في رقم ${ar(state.number)} (${NAMES[state.number]})، وجمعت ${ar(state.score)} نجوم. أحسنت!`
-      : `خلصت ٨ مراحل و٢٤ تمرين في الجمع، وجمعت ${ar(state.score)} نجوم. أحسنت!`;
+      ? `خلصت ${ar(stages().length)} مرحلة و${ar(total)} تمرين في الأرقام من ${state.group.label}، وجمعت ${ar(state.score)} نجوم. أحسنت!`
+      : `خلصت ${ar(stages().length)} مرحلة و${ar(total)} تمرين في الجمع، وجمعت ${ar(state.score)} نجوم. أحسنت!`;
     show('finish');
   }
 
   /* ---------- واجهة الاختيار ---------- */
   function renderPicker() {
     const done = getDone();
-    $('#numberGrid').innerHTML = Array.from({ length: 20 }, (_, i) => {
-      const n = i + 1;
-      return `<button class="number-tile t${i % 6}${done.has(n) ? ' done' : ''}" type="button" data-n="${n}">
-        <span class="arabic">${ar(n)}</span><b>${n}</b><small>${NAMES[n]}</small>
-      </button>`;
-    }).join('');
-    $$('.number-tile').forEach(btn => btn.addEventListener('click', () => startNumber(Number(btn.dataset.n))));
+    $('#numberGrid').innerHTML = GROUPS.map(g => `
+      <button class="number-tile t${g.t} done-group" type="button" data-g="${g.id}">
+        <span class="arabic">مجموعة</span>
+        <b>${g.label}</b>
+        <small>${g.sub}</small>
+        ${done.has(g.id) ? '<i class="done-mark">✓</i>' : ''}
+      </button>`).join('');
+    $$('.number-tile').forEach(btn => btn.addEventListener('click', () =>
+      startGroup(GROUPS.find(g => g.id === btn.dataset.g))));
   }
 
   $$('.mode-card').forEach(btn => btn.addEventListener('click', () => {
@@ -537,7 +607,7 @@
   });
   $('#homeBtn').addEventListener('click', () => { state.gen++; show('home'); });
   $('#retryBtn').addEventListener('click', () => {
-    if (state.mode === 'numbers') startNumber(state.number); else startAdd();
+    if (state.mode === 'numbers') startGroup(state.group); else startAdd();
   });
   $('#prevStage').addEventListener('click', () => {
     if (state.locked || state.stage === 0) return;
@@ -545,7 +615,7 @@
     startStage();
   });
   $('#nextStage').addEventListener('click', () => {
-    if (state.locked || state.stage >= STAGE_COUNT - 1) return;
+    if (state.locked || state.stage >= stages().length - 1) return;
     state.stage++;
     startStage();
   });
