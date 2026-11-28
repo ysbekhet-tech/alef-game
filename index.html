@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#8ad7ff" />
   <title>لعبة الحروف — مغامرة حروف الهجاء</title>
-  <link rel="stylesheet" href="styles.css?v=9" />
+  <link rel="stylesheet" href="styles.css?v=10" />
 </head>
 <body>
   <!-- خلفية كرتونية مرحة -->
@@ -19,7 +19,16 @@
 
   <header class="appbar">
     <div class="brand">
-      <span class="brand-mark">أ</span>
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 48 48">
+          <rect x="3" y="7" width="19" height="19" rx="6" fill="#fff" opacity=".95"/>
+          <rect x="26" y="7" width="19" height="19" rx="6" fill="#fff" opacity=".82"/>
+          <rect x="14.5" y="23" width="19" height="19" rx="6" fill="#fff" opacity=".9"/>
+          <text x="12.5" y="22" text-anchor="middle" font-size="14" font-family="Arial" fill="#5b6ef5">أ</text>
+          <text x="35.5" y="22" text-anchor="middle" font-size="14" font-family="Arial" fill="#2fc6c6">ب</text>
+          <text x="24" y="38" text-anchor="middle" font-size="14" font-family="Arial" fill="#ff7aa8">ت</text>
+        </svg>
+      </span>
       <div class="brand-text"><strong>لعبة الحروف</strong><small>مغامرة حروف الهجاء</small></div>
     </div>
     <div class="tools">
@@ -47,7 +56,7 @@
         </div>
         <div class="mascot" aria-hidden="true">
           <div class="mascot-face"><span class="eye left"></span><span class="eye right"></span><span class="mouth"></span></div>
-          <span class="mascot-letter">أ</span>
+          <div class="mascot-card"><span>أ</span><span>ب</span><span>ت</span></div>
         </div>
       </div>
 
@@ -93,8 +102,8 @@
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
   <div id="confetti" class="confetti" aria-hidden="true"></div>
 
-  <script src="data.js?v=9"></script>
-  <script src="photos.js?v=9"></script>
-  <script src="app.js?v=9"></script>
+  <script src="data.js?v=10"></script>
+  <script src="photos.js?v=10"></script>
+  <script src="app.js?v=10"></script>
 </body>
 </html>
