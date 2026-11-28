@@ -35,4 +35,5 @@ git push -u origin main
 
 - `server.js` و`fetch-photos.js` أدوات تطوير فقط، مش محتاجين على GitHub Pages.
 - لو الصور ما ظهرتش، تأكد إن مجلد `images/` اترفع بالكامل (١٥٩ صورة حقيقية).
+- عشان خيار «تثبيت» يظهر في Chrome، لازم ترفع كمان `manifest.json` و`sw.js` ومجلد `icons/` (الأيقونتان 192 و512). المسارات نسبية فشتغلوا تحت `/alef-game/` automatically.
 - لتحديث اللعبة لاحقًا: ارفع الملفات المعدّلة تاني أو اعمل `git add . && git commit -m "update" && git push`.
